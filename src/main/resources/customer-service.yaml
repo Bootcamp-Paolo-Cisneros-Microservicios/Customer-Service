@@ -1,0 +1,14 @@
+openapi: 3.0.3
+info:
+  title: Customer Service API
+  description: Management of Bank customers (personal and business)
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8081
+    description: Local environment
+
+tags:
+  - name: Customers
+    description: CRUD operations for customers
+
