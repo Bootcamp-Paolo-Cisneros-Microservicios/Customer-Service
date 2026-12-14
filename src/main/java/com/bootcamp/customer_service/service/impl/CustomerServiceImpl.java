@@ -1,11 +1,12 @@
-package com.bootcamp.customer_service.service;
+package com.bootcamp.customer_service.service.impl;
 
-import com.bootcamp.customer_service.dto.CustomerRequest;
-import com.bootcamp.customer_service.dto.CustomerResponse;
-import com.bootcamp.customer_service.exception.CustomerNotFoundException;
+import com.bootcamp.customer_service.dto.request.CustomerRequest;
+import com.bootcamp.customer_service.dto.response.CustomerResponse;
+import com.bootcamp.customer_service.exception.custom.CustomerNotFoundException;
 import com.bootcamp.customer_service.mapper.CustomerMapper;
-import com.bootcamp.customer_service.model.Customer;
+import com.bootcamp.customer_service.model.document.Customer;
 import com.bootcamp.customer_service.repository.CustomerRepository;
+import com.bootcamp.customer_service.service.interfaces.CustomerService;
 import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Flowable;
 import io.reactivex.rxjava3.core.Single;
@@ -13,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.concurrent.TimeUnit;
 
 @Slf4j
 @Service
@@ -45,7 +45,7 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public Single<CustomerResponse> update(CustomerRequest customerRequest, String id){
+    public Single<CustomerResponse> update(CustomerRequest customerRequest, String id) {
         log.info("Updating customer {}", id);
         return findCustomer(id)
                 .flatMap(customer -> {
@@ -56,13 +56,13 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public Completable delete(String id){
+    public Completable delete(String id) {
         log.info("Deleting customer {}", id);
         return findCustomer(id)
                 .flatMapCompletable(customerRepository::delete);
     }
 
-    private Single<Customer> findCustomer(String id){
+    private Single<Customer> findCustomer(String id) {
         return customerRepository.findById(id)
                 .switchIfEmpty(Single.error(new CustomerNotFoundException(id)));
     }

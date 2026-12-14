@@ -1,5 +1,7 @@
-package com.bootcamp.customer_service.exception;
+package com.bootcamp.customer_service.exception.handler;
 
+import com.bootcamp.customer_service.dto.response.ErrorResponse;
+import com.bootcamp.customer_service.exception.custom.CustomerNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,12 +32,12 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleGeneral(Exception ex){
+    public ResponseEntity<ErrorResponse> handleGeneral(Exception ex) {
         log.error("Unexpected error",  ex);
         return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error");
     }
 
-    private ResponseEntity<ErrorResponse> buildResponse(HttpStatus status, String message){
+    private ResponseEntity<ErrorResponse> buildResponse(HttpStatus status, String message) {
         return ResponseEntity.status(status)
                 .body(new ErrorResponse(status.value(), message, LocalDateTime.now()));
     }

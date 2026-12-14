@@ -1,4 +1,4 @@
-package com.bootcamp.customer_service.model;
+package com.bootcamp.customer_service.model.enums;
 
 public enum CustomerType {
     PERSONAL,

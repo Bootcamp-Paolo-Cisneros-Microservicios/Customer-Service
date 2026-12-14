@@ -1,8 +1,8 @@
 package com.bootcamp.customer_service.mapper;
 
-import com.bootcamp.customer_service.dto.CustomerRequest;
-import com.bootcamp.customer_service.dto.CustomerResponse;
-import com.bootcamp.customer_service.model.Customer;
+import com.bootcamp.customer_service.dto.request.CustomerRequest;
+import com.bootcamp.customer_service.dto.response.CustomerResponse;
+import com.bootcamp.customer_service.model.document.Customer;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;

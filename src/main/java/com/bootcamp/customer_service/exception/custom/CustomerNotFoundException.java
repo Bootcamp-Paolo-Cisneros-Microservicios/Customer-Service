@@ -1,4 +1,4 @@
-package com.bootcamp.customer_service.exception;
+package com.bootcamp.customer_service.exception.custom;
 
 public class CustomerNotFoundException extends RuntimeException {
     public CustomerNotFoundException(String id) {

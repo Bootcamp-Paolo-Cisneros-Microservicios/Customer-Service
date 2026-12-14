@@ -1,7 +1,7 @@
-package com.bootcamp.customer_service.service;
+package com.bootcamp.customer_service.service.interfaces;
 
-import com.bootcamp.customer_service.dto.CustomerRequest;
-import com.bootcamp.customer_service.dto.CustomerResponse;
+import com.bootcamp.customer_service.dto.request.CustomerRequest;
+import com.bootcamp.customer_service.dto.response.CustomerResponse;
 import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Flowable;
 import io.reactivex.rxjava3.core.Single;

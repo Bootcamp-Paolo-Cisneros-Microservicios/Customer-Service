@@ -1,6 +1,6 @@
-package com.bootcamp.customer_service.dto;
+package com.bootcamp.customer_service.dto.response;
 
-import com.bootcamp.customer_service.model.CustomerType;
+import com.bootcamp.customer_service.model.enums.CustomerType;
 
 public record CustomerResponse (
     String id,

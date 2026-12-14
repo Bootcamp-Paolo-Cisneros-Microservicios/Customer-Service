@@ -1,6 +1,6 @@
-package com.bootcamp.customer_service.dto;
+package com.bootcamp.customer_service.dto.request;
 
-import com.bootcamp.customer_service.model.CustomerType;
+import com.bootcamp.customer_service.model.enums.CustomerType;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

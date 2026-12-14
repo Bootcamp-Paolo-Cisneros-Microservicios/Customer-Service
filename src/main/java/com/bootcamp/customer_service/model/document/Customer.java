@@ -1,5 +1,6 @@
-package com.bootcamp.customer_service.model;
+package com.bootcamp.customer_service.model.document;
 
+import com.bootcamp.customer_service.model.enums.CustomerType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
